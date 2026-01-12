@@ -1,0 +1,1009 @@
+{
+  "nodes": {
+    "@tasksmartly/ai-service": {
+      "name": "@tasksmartly/ai-service",
+      "type": "app",
+      "data": {
+        "root": "apps/ai-service",
+        "name": "@tasksmartly/ai-service",
+        "$schema": "../../node_modules/nx/schemas/project-schema.json",
+        "projectType": "application",
+        "sourceRoot": "apps/ai-service/src",
+        "tags": [
+          "scope:ai",
+          "type:app",
+          "lang:python"
+        ],
+        "targets": {
+          "dev": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv run uvicorn src.main:app --reload --host 0.0.0.0 --port 8000",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "cache": false
+          },
+          "build": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv build",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "dependsOn": [
+              "^build"
+            ],
+            "inputs": [
+              "production",
+              "^production"
+            ],
+            "cache": true
+          },
+          "test": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv run pytest",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^production"
+            ],
+            "cache": true
+          },
+          "lint": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv run ruff check .",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "{workspaceRoot}/.eslintrc.json",
+              "{workspaceRoot}/eslint.config.js"
+            ],
+            "cache": true
+          },
+          "lint:fix": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv run ruff check . --fix",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "typecheck": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv run mypy src",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^default"
+            ],
+            "cache": true
+          },
+          "format": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv run ruff format .",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "sync": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "uv sync",
+              "cwd": "apps/ai-service"
+            },
+            "configurations": {},
+            "parallelism": true
+          }
+        },
+        "implicitDependencies": []
+      }
+    },
+    "@tasksmartly/shared": {
+      "name": "@tasksmartly/shared",
+      "type": "lib",
+      "data": {
+        "root": "packages/shared",
+        "name": "@tasksmartly/shared",
+        "tags": [
+          "npm:private",
+          "scope:shared",
+          "type:lib"
+        ],
+        "metadata": {
+          "targetGroups": {
+            "NPM Scripts": [
+              "lint",
+              "clean"
+            ]
+          },
+          "js": {
+            "packageName": "@tasksmartly/shared",
+            "packageExports": {
+              ".": {
+                "types": "./dist/index.d.ts",
+                "import": "./dist/index.js"
+              },
+              "./types": {
+                "types": "./dist/types/index.d.ts",
+                "import": "./dist/types/index.js"
+              }
+            },
+            "packageMain": "./dist/index.js",
+            "isInPackageManagerWorkspaces": true
+          }
+        },
+        "targets": {
+          "lint": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "lint"
+            },
+            "metadata": {
+              "scriptContent": "eslint src/",
+              "runCommand": "bun run lint -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "{workspaceRoot}/.eslintrc.json",
+              "{workspaceRoot}/eslint.config.js"
+            ],
+            "cache": true
+          },
+          "clean": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "clean"
+            },
+            "metadata": {
+              "scriptContent": "rm -rf dist node_modules",
+              "runCommand": "bun run clean -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "build": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "tsc",
+              "cwd": "packages/shared"
+            },
+            "outputs": [
+              "{projectRoot}/dist"
+            ],
+            "configurations": {},
+            "parallelism": true,
+            "dependsOn": [
+              "^build"
+            ],
+            "inputs": [
+              "production",
+              "^production"
+            ],
+            "cache": true
+          },
+          "dev": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "tsc --watch",
+              "cwd": "packages/shared"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "cache": false
+          },
+          "typecheck": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "tsc --noEmit",
+              "cwd": "packages/shared"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^default"
+            ],
+            "cache": true
+          }
+        },
+        "$schema": "../../node_modules/nx/schemas/project-schema.json",
+        "projectType": "library",
+        "sourceRoot": "packages/shared/src",
+        "implicitDependencies": []
+      }
+    },
+    "@tasksmartly/gateway": {
+      "name": "@tasksmartly/gateway",
+      "type": "app",
+      "data": {
+        "root": "apps/gateway",
+        "targets": {
+          "build": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "build"
+            },
+            "metadata": {
+              "scriptContent": "next build",
+              "runCommand": "bun run build -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "dependsOn": [
+              "^build"
+            ],
+            "inputs": [
+              "production",
+              "^production"
+            ],
+            "cache": true
+          },
+          "dev": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "dev"
+            },
+            "metadata": {
+              "scriptContent": "next dev -p 3001",
+              "runCommand": "bun run dev -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "cache": false
+          },
+          "start": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "start"
+            },
+            "metadata": {
+              "scriptContent": "next start -p 3001",
+              "runCommand": "bun run start -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "serve-static": {
+            "options": {
+              "cwd": "apps/gateway",
+              "command": "next start"
+            },
+            "dependsOn": [
+              "build"
+            ],
+            "executor": "nx:run-commands",
+            "configurations": {},
+            "parallelism": true
+          },
+          "build-deps": {
+            "dependsOn": [
+              "^build"
+            ],
+            "configurations": {},
+            "options": {},
+            "parallelism": true,
+            "executor": "nx:noop"
+          },
+          "watch-deps": {
+            "dependsOn": [
+              "build-deps"
+            ],
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "bun nx watch --projects @tasksmartly/gateway --includeDependentProjects -- bun nx build-deps @tasksmartly/gateway"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "lint": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "lint"
+            },
+            "metadata": {
+              "scriptContent": "next lint",
+              "runCommand": "bun run lint -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "{workspaceRoot}/.eslintrc.json",
+              "{workspaceRoot}/eslint.config.js"
+            ],
+            "cache": true
+          },
+          "test": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "test"
+            },
+            "metadata": {
+              "scriptContent": "vitest run",
+              "runCommand": "bun run test -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^production"
+            ],
+            "cache": true
+          },
+          "test:watch": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "test:watch"
+            },
+            "metadata": {
+              "scriptContent": "vitest",
+              "runCommand": "bun run test:watch -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "typecheck": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "tsc --noEmit",
+              "cwd": "apps/gateway"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^default"
+            ],
+            "cache": true
+          },
+          "lint:fix": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "next lint --fix",
+              "cwd": "apps/gateway"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "clean": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "rm -rf .next .turbo node_modules",
+              "cwd": "apps/gateway"
+            },
+            "configurations": {},
+            "parallelism": true
+          }
+        },
+        "name": "@tasksmartly/gateway",
+        "tags": [
+          "npm:private",
+          "scope:gateway",
+          "type:app"
+        ],
+        "metadata": {
+          "targetGroups": {
+            "NPM Scripts": [
+              "dev",
+              "build",
+              "start",
+              "lint",
+              "test",
+              "test:watch"
+            ]
+          },
+          "js": {
+            "packageName": "@tasksmartly/gateway",
+            "isInPackageManagerWorkspaces": true
+          }
+        },
+        "$schema": "../../node_modules/nx/schemas/project-schema.json",
+        "projectType": "application",
+        "sourceRoot": "apps/gateway",
+        "implicitDependencies": []
+      }
+    },
+    "@tasksmartly/web": {
+      "name": "@tasksmartly/web",
+      "type": "app",
+      "data": {
+        "root": "apps/web",
+        "projectType": "application",
+        "metadata": {
+          "targetGroups": {
+            "NPM Scripts": [
+              "dev",
+              "build",
+              "preview",
+              "test",
+              "test:watch",
+              "test:coverage",
+              "lint"
+            ]
+          },
+          "js": {
+            "packageName": "@tasksmartly/web",
+            "isInPackageManagerWorkspaces": true
+          }
+        },
+        "targets": {
+          "test": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "test"
+            },
+            "metadata": {
+              "technologies": [
+                "vite"
+              ],
+              "description": "Run Vite tests",
+              "help": {
+                "command": "bun vitest --help",
+                "example": {
+                  "options": {
+                    "bail": 1,
+                    "coverage": true
+                  }
+                }
+              },
+              "scriptContent": "vitest run",
+              "runCommand": "bun run test -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^production"
+            ],
+            "cache": true
+          },
+          "build": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "build"
+            },
+            "metadata": {
+              "technologies": [
+                "vite"
+              ],
+              "description": "Run Vite build",
+              "help": {
+                "command": "bun vite build --help",
+                "example": {
+                  "options": {
+                    "sourcemap": true,
+                    "manifest": "manifest.json"
+                  }
+                }
+              },
+              "scriptContent": "tsc -b && vite build",
+              "runCommand": "bun run build -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "dependsOn": [
+              "^build"
+            ],
+            "inputs": [
+              "production",
+              "^production"
+            ],
+            "cache": true
+          },
+          "dev": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "dev"
+            },
+            "metadata": {
+              "technologies": [
+                "vite"
+              ],
+              "description": "Starts Vite dev server",
+              "help": {
+                "command": "bun vite --help",
+                "example": {
+                  "options": {
+                    "port": 3000
+                  }
+                }
+              },
+              "scriptContent": "vite",
+              "runCommand": "bun run dev -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "cache": false
+          },
+          "preview": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "preview"
+            },
+            "metadata": {
+              "technologies": [
+                "vite"
+              ],
+              "description": "Locally preview Vite production build",
+              "help": {
+                "command": "bun vite preview --help",
+                "example": {
+                  "options": {
+                    "port": 3000
+                  }
+                }
+              },
+              "scriptContent": "vite preview",
+              "runCommand": "bun run preview -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "serve-static": {
+            "executor": "@nx/web:file-server",
+            "options": {
+              "buildTarget": "build",
+              "spa": true
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "typecheck": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "tsc --noEmit",
+              "cwd": "apps/web"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^default"
+            ],
+            "cache": true
+          },
+          "build-deps": {
+            "dependsOn": [
+              "^build"
+            ],
+            "configurations": {},
+            "options": {},
+            "parallelism": true,
+            "executor": "nx:noop"
+          },
+          "watch-deps": {
+            "dependsOn": [
+              "build-deps"
+            ],
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "bun nx watch --projects @tasksmartly/web --includeDependentProjects -- bun nx build-deps @tasksmartly/web"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "test:watch": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "test:watch"
+            },
+            "metadata": {
+              "scriptContent": "vitest",
+              "runCommand": "bun run test:watch -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "test:coverage": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "test:coverage"
+            },
+            "metadata": {
+              "scriptContent": "vitest run --coverage",
+              "runCommand": "bun run test:coverage -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "lint": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "lint"
+            },
+            "metadata": {
+              "scriptContent": "eslint . --report-unused-disable-directives --max-warnings 0",
+              "runCommand": "bun run lint -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "{workspaceRoot}/.eslintrc.json",
+              "{workspaceRoot}/eslint.config.js"
+            ],
+            "cache": true
+          },
+          "lint:fix": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "eslint . --fix",
+              "cwd": "apps/web"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "test:e2e": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "playwright test",
+              "cwd": "apps/web"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^production"
+            ],
+            "cache": true
+          },
+          "clean": {
+            "executor": "nx:run-commands",
+            "options": {
+              "command": "rm -rf dist .turbo node_modules",
+              "cwd": "apps/web"
+            },
+            "configurations": {},
+            "parallelism": true
+          }
+        },
+        "name": "@tasksmartly/web",
+        "tags": [
+          "npm:private",
+          "scope:web",
+          "type:app"
+        ],
+        "$schema": "../../node_modules/nx/schemas/project-schema.json",
+        "sourceRoot": "apps/web/src",
+        "implicitDependencies": []
+      }
+    },
+    "@tasksmartly/source": {
+      "name": "@tasksmartly/source",
+      "type": "lib",
+      "data": {
+        "root": ".",
+        "name": "@tasksmartly/source",
+        "tags": [
+          "npm:private"
+        ],
+        "metadata": {
+          "targetGroups": {
+            "NPM Scripts": [
+              "dev",
+              "dev:web",
+              "dev:gateway",
+              "dev:ai",
+              "build",
+              "test",
+              "test:e2e",
+              "lint",
+              "lint:fix",
+              "format",
+              "format:check",
+              "typecheck",
+              "clean",
+              "graph",
+              "affected",
+              "affected:build",
+              "affected:test",
+              "affected:lint"
+            ]
+          },
+          "js": {
+            "packageName": "@tasksmartly/source",
+            "isInPackageManagerWorkspaces": true
+          }
+        },
+        "targets": {
+          "dev": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "dev"
+            },
+            "metadata": {
+              "scriptContent": "nx run-many -t dev",
+              "runCommand": "bun run dev -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "cache": false
+          },
+          "dev:web": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "dev:web"
+            },
+            "metadata": {
+              "scriptContent": "nx dev @tasksmartly/web",
+              "runCommand": "bun run dev:web -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "dev:gateway": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "dev:gateway"
+            },
+            "metadata": {
+              "scriptContent": "nx dev @tasksmartly/gateway",
+              "runCommand": "bun run dev:gateway -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "dev:ai": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "dev:ai"
+            },
+            "metadata": {
+              "scriptContent": "nx dev @tasksmartly/ai-service",
+              "runCommand": "bun run dev:ai -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "build": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "build"
+            },
+            "metadata": {
+              "scriptContent": "nx run-many -t build",
+              "runCommand": "bun run build -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "dependsOn": [
+              "^build"
+            ],
+            "inputs": [
+              "production",
+              "^production"
+            ],
+            "cache": true
+          },
+          "test": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "test"
+            },
+            "metadata": {
+              "scriptContent": "nx run-many -t test",
+              "runCommand": "bun run test -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^production"
+            ],
+            "cache": true
+          },
+          "test:e2e": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "test:e2e"
+            },
+            "metadata": {
+              "scriptContent": "nx run-many -t test:e2e",
+              "runCommand": "bun run test:e2e -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^production"
+            ],
+            "cache": true
+          },
+          "lint": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "lint"
+            },
+            "metadata": {
+              "scriptContent": "nx run-many -t lint",
+              "runCommand": "bun run lint -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "{workspaceRoot}/.eslintrc.json",
+              "{workspaceRoot}/eslint.config.js"
+            ],
+            "cache": true
+          },
+          "lint:fix": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "lint:fix"
+            },
+            "metadata": {
+              "scriptContent": "nx run-many -t lint:fix",
+              "runCommand": "bun run lint:fix -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "format": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "format"
+            },
+            "metadata": {
+              "scriptContent": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+              "runCommand": "bun run format -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "format:check": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "format:check"
+            },
+            "metadata": {
+              "scriptContent": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+              "runCommand": "bun run format:check -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "typecheck": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "typecheck"
+            },
+            "metadata": {
+              "scriptContent": "nx run-many -t typecheck",
+              "runCommand": "bun run typecheck -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true,
+            "inputs": [
+              "default",
+              "^default"
+            ],
+            "cache": true
+          },
+          "clean": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "clean"
+            },
+            "metadata": {
+              "scriptContent": "nx reset && rm -rf node_modules",
+              "runCommand": "bun run clean -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "graph": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "graph"
+            },
+            "metadata": {
+              "scriptContent": "nx graph",
+              "runCommand": "bun run graph -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "affected": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "affected"
+            },
+            "metadata": {
+              "scriptContent": "nx affected",
+              "runCommand": "bun run affected -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "affected:build": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "affected:build"
+            },
+            "metadata": {
+              "scriptContent": "nx affected -t build",
+              "runCommand": "bun run affected:build -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "affected:test": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "affected:test"
+            },
+            "metadata": {
+              "scriptContent": "nx affected -t test",
+              "runCommand": "bun run affected:test -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          },
+          "affected:lint": {
+            "executor": "nx:run-script",
+            "options": {
+              "script": "affected:lint"
+            },
+            "metadata": {
+              "scriptContent": "nx affected -t lint",
+              "runCommand": "bun run affected:lint -- undefined"
+            },
+            "configurations": {},
+            "parallelism": true
+          }
+        },
+        "implicitDependencies": []
+      }
+    }
+  },
+  "externalNodes": {},
+  "dependencies": {
+    "@tasksmartly/ai-service": [],
+    "@tasksmartly/shared": [],
+    "@tasksmartly/gateway": [],
+    "@tasksmartly/web": [],
+    "@tasksmartly/source": []
+  },
+  "version": "6.0",
+  "errors": [
+    {
+      "stack": " - apps/web/eslint.config.js: Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from /Users/marco/Documents/code.nosync/tasksmartly/apps/web/eslint.config.js\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:266:9)\n    at packageResolve (node:internal/modules/esm/resolve:767:81)\n    at moduleResolve (node:internal/modules/esm/resolve:853:18)\n    at defaultResolve (node:internal/modules/esm/resolve:983:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:731:20)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:708:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:310:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:183:49)",
+      "message": "An error occurred while processing files for the @nx/eslint/plugin plugin (Defined at nx.json#plugins[2])\n.\n  - apps/web/eslint.config.js: Cannot find package '@eslint/js' imported from /Users/marco/Documents/code.nosync/tasksmartly/apps/web/eslint.config.js",
+      "errors": [
+        [
+          "apps/web/eslint.config.js",
+          {
+            "stack": "Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@eslint/js' imported from /Users/marco/Documents/code.nosync/tasksmartly/apps/web/eslint.config.js\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:266:9)\n    at packageResolve (node:internal/modules/esm/resolve:767:81)\n    at moduleResolve (node:internal/modules/esm/resolve:853:18)\n    at defaultResolve (node:internal/modules/esm/resolve:983:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:731:20)\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:708:38)\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:310:38)\n    at ModuleJob._link (node:internal/modules/esm/module_job:183:49)",
+            "code": "ERR_MODULE_NOT_FOUND",
+            "message": "Cannot find package '@eslint/js' imported from /Users/marco/Documents/code.nosync/tasksmartly/apps/web/eslint.config.js"
+          }
+        ]
+      ],
+      "partialResults": [],
+      "name": "AggregateCreateNodesError",
+      "pluginIndex": 2
+    }
+  ],
+  "computedAt": 1768220585390
+}

@@ -1,0 +1,70 @@
+# Development overrides
+# Usage: podman-compose -f compose.yaml -f compose.dev.yaml up -d
+
+services:
+  # ==================== Application Services ====================
+
+  web:
+    build:
+      context: ../../
+      dockerfile: infra/docker/Dockerfile.web
+    container_name: tasksmartly-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:3001
+      - VITE_SUPABASE_URL=${SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+    volumes:
+      - ../../apps/web:/app/apps/web
+      - /app/apps/web/node_modules
+    depends_on:
+      - gateway
+
+  gateway:
+    build:
+      context: ../../
+      dockerfile: infra/docker/Dockerfile.gateway
+    container_name: tasksmartly-gateway
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - REDIS_URL=redis://redis:6379
+      - AI_SERVICE_URL=http://ai-service:8000
+    volumes:
+      - ../../apps/gateway:/app/apps/gateway
+      - /app/apps/gateway/node_modules
+    depends_on:
+      - redis
+      - ai-service
+
+  ai-service:
+    build:
+      context: ../../apps/ai-service
+      dockerfile: ../../infra/docker/Dockerfile.ai-service
+    container_name: tasksmartly-ai-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - REDIS_URL=redis://redis:6379
+      - MILVUS_HOST=milvus
+      - MILVUS_PORT=19530
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - SENTRY_DSN=${SENTRY_DSN}
+    volumes:
+      - ../../apps/ai-service/src:/app/src
+    depends_on:
+      milvus:
+        condition: service_healthy
+      redis:
+        condition: service_healthy

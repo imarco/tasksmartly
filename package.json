@@ -1,0 +1,45 @@
+{
+  "name": "@tasksmartly/source",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "nx run-many -t dev",
+    "dev:web": "nx dev @tasksmartly/web",
+    "dev:gateway": "nx dev @tasksmartly/gateway",
+    "dev:ai": "nx dev @tasksmartly/ai-service",
+    "build": "nx run-many -t build",
+    "test": "nx run-many -t test",
+    "test:e2e": "nx run-many -t test:e2e",
+    "lint": "nx run-many -t lint",
+    "lint:fix": "nx run-many -t lint:fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "typecheck": "nx run-many -t typecheck",
+    "clean": "nx reset && rm -rf node_modules",
+    "graph": "nx graph",
+    "affected": "nx affected",
+    "affected:build": "nx affected -t build",
+    "affected:test": "nx affected -t test",
+    "affected:lint": "nx affected -t lint"
+  },
+  "devDependencies": {
+    "@nx/js": "^20.3.0",
+    "@nx/vite": "^20.3.0",
+    "@nx/next": "^20.3.0",
+    "@nx/eslint": "^20.3.0",
+    "@types/node": "^22.10.0",
+    "nx": "^20.3.0",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.9",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "bun@1.1.38",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "nx": {}
+}

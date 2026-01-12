@@ -1,0 +1,40 @@
+# Gateway/BFF Dockerfile
+FROM oven/bun:1.1-alpine AS base
+
+WORKDIR /app
+
+# Install dependencies
+FROM base AS deps
+COPY package.json bun.lockb* ./
+COPY apps/gateway/package.json ./apps/gateway/
+COPY packages/shared/package.json ./packages/shared/
+RUN bun install --frozen-lockfile
+
+# Development stage
+FROM base AS dev
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+WORKDIR /app/apps/gateway
+EXPOSE 3001
+CMD ["bun", "run", "dev"]
+
+# Build stage
+FROM base AS builder
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+WORKDIR /app/apps/gateway
+RUN bun run build
+
+# Production stage
+FROM base AS production
+WORKDIR /app/apps/gateway
+
+COPY --from=builder /app/apps/gateway/.next ./.next
+COPY --from=builder /app/apps/gateway/public ./public
+COPY --from=builder /app/apps/gateway/package.json ./package.json
+COPY --from=builder /app/node_modules ./node_modules
+
+ENV NODE_ENV=production
+EXPOSE 3001
+
+CMD ["bun", "run", "start"]

@@ -1,0 +1,30 @@
+{
+  "name": "@tasksmartly/gateway",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/gateway",
+  "tags": ["scope:gateway", "type:app"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit",
+        "cwd": "apps/gateway"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next lint --fix",
+        "cwd": "apps/gateway"
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "rm -rf .next .turbo node_modules",
+        "cwd": "apps/gateway"
+      }
+    }
+  }
+}

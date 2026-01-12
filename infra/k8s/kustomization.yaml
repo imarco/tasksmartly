@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: tasksmartly
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secrets.yaml
+  - redis-deployment.yaml
+  - web-deployment.yaml
+  - gateway-deployment.yaml
+  - ai-service-deployment.yaml
+  - ingress.yaml
+
+commonLabels:
+  app.kubernetes.io/name: tasksmartly
+  app.kubernetes.io/managed-by: kustomize
+
+images:
+  - name: tasksmartly/web
+    newTag: latest
+  - name: tasksmartly/gateway
+    newTag: latest
+  - name: tasksmartly/ai-service
+    newTag: latest
